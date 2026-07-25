@@ -1,0 +1,78 @@
+.marquee-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 12px 56px 12px 18px;
+  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.marquee-banner__track {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+.marquee-banner__group {
+  display: inline-block;
+  white-space: nowrap;
+  /* Start fully off the right edge of the track */
+  padding-left: 100%;
+  will-change: transform;
+  animation-duration: var(--marquee-duration, 30s);
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+.marquee-banner__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.marquee-banner__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 800;
+}
+.marquee-banner__edit {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  z-index: 2;
+}
+.marquee-banner__edit:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: translateY(-50%) scale(1.05);
+}
+/* Single pass, edge-to-edge. Combined with padding-left:100% on the group,
+   translating by -100% of the group width moves the whole line from the right
+   edge of the track to fully past the left edge. */
+@keyframes marquee-once-ltr {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+/* Reverse for left-to-right direction */
+@keyframes marquee-once-rtl {
+  from { transform: translateX(calc(-100% - 0px)); }
+  to   { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-banner__group { animation: none; padding-left: 0; }
+}

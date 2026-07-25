@@ -1,0 +1,138 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import './variables.css';
+@import './animations.css';
+@import './service-settings.css';
+@import './accounts.css';
+@import './bootstrap-overrides.css';
+@import './upgrades.css';
+@import './neon.css';
+@import './live-pill.css';
+@import './notifications.css';
+
+/* ---------------- Base ---------------- */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--primary-color); }
+a:hover { color: color-mix(in oklab, var(--primary-color) 80%, #000); }
+
+hr { border-color: var(--border-color); }
+
+/* ---------------- Utility ---------------- */
+.text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.fw-extrabold { font-weight: 800; }
+
+.cursor-pointer { cursor: pointer; }
+
+/* ---------------- Glass panel ---------------- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--border-radius-md);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  color: var(--text-primary);
+}
+
+/* ---------------- Custom card ---------------- */
+.custom-card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--text-primary);
+}
+[data-theme="dark"] .custom-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-gradient-primary {
+  background: var(--gradient-primary);
+  border: none;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 20px;
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-gradient-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(108, 99, 255, 0.4);
+  color: #fff;
+  filter: brightness(1.05);
+}
+.btn-gradient-primary:active { transform: translateY(0); }
+
+.btn-gradient-accent {
+  background: var(--gradient-accent);
+  border: none;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 20px;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-gradient-accent:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(255, 107, 107, 0.4);
+  color: #fff;
+}
+
+/* ---------------- Scrollbar ---------------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--text-muted) 60%, transparent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* ---------------- Layout ---------------- */
+.app-container { display: flex; min-height: 100vh; }
+
+.main-content {
+  flex-grow: 1;
+  margin-left: var(--sidebar-width);
+  padding: 30px;
+  min-height: calc(100vh - var(--navbar-height));
+  margin-top: var(--navbar-height);
+  transition: margin-left 0.3s ease;
+}
+
+@media (max-width: 991.98px) {
+  .main-content { margin-left: 0; padding: 20px; }
+}

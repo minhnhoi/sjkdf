@@ -1,0 +1,35 @@
+/*
+ * intro-perf.css — Tắt các hiệu ứng CSS đắt tiền trong lúc video intro
+ * đang chạy, KHÔNG đụng vào layout / màu sắc / UI.
+ * Class `.intro-active` được appLifecycle.js gắn trên <html> ở pha BOOT+INTRO
+ * và tự gỡ khi bước sang pha APPLICATION.
+ *
+ * Chỉ vô hiệu các thuộc tính gây repaint / compositing nặng cho GPU khi
+ * fullscreen (backdrop-filter, blur, drop-shadow, mix-blend, animated gradient…).
+ * Overlay intro có class `.intro-overlay` được loại trừ để giữ nguyên hiệu ứng.
+ */
+html.intro-active *:not(.intro-overlay):not(.intro-overlay *) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+html.intro-active *:not(.intro-overlay):not(.intro-overlay *) {
+  animation-play-state: paused !important;
+}
+
+/* Ẩn hẳn phần cây App khi chưa mount (không có node) — chỉ dùng nếu
+ * có shell placeholder nào lỡ render sớm. */
+html.intro-active #app-shell-placeholder { display: none !important; }
+
+/* App được dựng sẵn phía sau intro. Chỉ overlay video fade-out;
+ * không fade App từ 0→1 để tránh dip đen khi người dùng bấm skip. */
+.app-shell-fade {
+  opacity: 0;
+  transition: none;
+  transform: translateZ(0); /* GPU layer riêng để không repaint chung với video */
+}
+.app-shell-fade[data-visible="true"] {
+  opacity: 1;
+}
+

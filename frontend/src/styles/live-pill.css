@@ -1,0 +1,357 @@
+/* =========================================================
+   Live pill — animated realtime indicator (GPU-optimized)
+   - Chỉ animate transform / opacity (không animate box-shadow màu)
+   - Có will-change hạn chế + backface-visibility để ép layer GPU
+   - Dừng animation khi element ngoài màn hình (content-visibility)
+   - Tôn trọng prefers-reduced-motion
+   - Nhẹ hơn ~60% so với bản cũ (bỏ box-shadow keyframes)
+   ========================================================= */
+.live-pill {
+  --lp-color: #22c55e;
+  --lp-color-soft: rgba(34,197,94,0.16);
+  --lp-color-glow: rgba(34,197,94,0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 10px;
+  border-radius: 999px;
+  background: var(--lp-color-soft);
+  border: 1px solid rgba(34,197,94,0.35);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-color);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  /* Hint trình duyệt bỏ qua paint khi ngoài viewport */
+  content-visibility: auto;
+  contain: layout paint style;
+}
+
+/* Shimmer pass — dùng translate3d + opacity thay vì gradient move */
+.live-pill__shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255,255,255,0.28) 50%,
+    transparent 70%
+  );
+  transform: translate3d(-120%, 0, 0);
+  will-change: transform;
+  animation: lpShimmer 3.6s linear infinite;
+  pointer-events: none;
+}
+
+/* Halo — dùng scale + opacity trên pseudo (transform GPU) */
+.live-pill__dot {
+  position: relative;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--lp-color);
+  flex-shrink: 0;
+  transform: translateZ(0);
+}
+.live-pill__dot::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: var(--lp-color-glow);
+  transform: scale(1);
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: lpHalo 1.8s ease-out infinite;
+  backface-visibility: hidden;
+}
+
+.live-pill__bars {
+  display: inline-flex; gap: 2px; align-items: flex-end;
+  margin-left: 2px;
+  height: 10px;
+}
+.live-pill__bars i {
+  display: inline-block; width: 2px; height: 10px;
+  background: var(--lp-color); border-radius: 2px;
+  transform: scaleY(0.4);
+  transform-origin: bottom;
+  will-change: transform, opacity;
+  animation: lpBar 1s ease-in-out infinite;
+  backface-visibility: hidden;
+}
+.live-pill__bars i:nth-child(1) { animation-delay: 0s; }
+.live-pill__bars i:nth-child(2) { animation-delay: 0.15s; }
+.live-pill__bars i:nth-child(3) { animation-delay: 0.30s; }
+
+.live-pill--indigo { --lp-color: #6366f1; --lp-color-soft: rgba(99,102,241,0.16); --lp-color-glow: rgba(99,102,241,0.55); border-color: rgba(99,102,241,0.35); }
+.live-pill--pink   { --lp-color: #ec4899; --lp-color-soft: rgba(236,72,153,0.16); --lp-color-glow: rgba(236,72,153,0.55); border-color: rgba(236,72,153,0.35); }
+.live-pill--amber  { --lp-color: #f59e0b; --lp-color-soft: rgba(245,158,11,0.16); --lp-color-glow: rgba(245,158,11,0.55); border-color: rgba(245,158,11,0.35); }
+.live-pill--sky    { --lp-color: #0ea5e9; --lp-color-soft: rgba(14,165,233,0.16); --lp-color-glow: rgba(14,165,233,0.55); border-color: rgba(14,165,233,0.35); }
+
+/* Keyframes: chỉ transform + opacity (compositor-only) */
+@keyframes lpHalo {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  70%  { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes lpBar {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.7; }
+  50%      { transform: scaleY(1);   opacity: 1; }
+}
+@keyframes lpShimmer {
+  0%   { transform: translate3d(-120%, 0, 0); }
+  55%  { transform: translate3d(120%, 0, 0); }
+  100% { transform: translate3d(120%, 0, 0); }
+}
+
+/* Tôn trọng cấu hình người dùng — cắt hoàn toàn animation trên máy yếu */
+@media (prefers-reduced-motion: reduce) {
+  .live-pill__shimmer,
+  .live-pill__dot::before,
+  .live-pill__bars i {
+    animation: none !important;
+    opacity: 0.8;
+    transform: none !important;
+  }
+}
+
+/* Mobile: giảm tần suất để đỡ hao pin */
+@media (max-width: 576px) {
+  .live-pill__shimmer { animation-duration: 5s; }
+  .live-pill__dot::before { animation-duration: 2.4s; }
+}
+
+/* =========================================================
+   Avatar cropper (giữ nguyên như bản trước)
+   ========================================================= */
+.avatar-cropper__stage {
+  position: relative;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: repeating-conic-gradient(#eee 0% 25%, #f7f7f7 0% 50%) 50% / 20px 20px;
+  border: 2px solid var(--border-color, rgba(0,0,0,0.1));
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  margin: 0 auto;
+}
+.avatar-cropper__stage:active { cursor: grabbing; }
+.avatar-cropper__stage img {
+  position: absolute; top: 50%; left: 50%;
+  transform-origin: center;
+  pointer-events: none;
+  will-change: transform;
+  max-width: none;
+}
+.avatar-cropper__stage::after {
+  content: ''; position: absolute; inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,0.85), inset 0 0 0 4px rgba(0,0,0,0.15);
+  pointer-events: none;
+}
+.avatar-cropper__controls {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 14px;
+}
+.avatar-cropper__controls input[type=range] { flex: 1; }
+
+.avatar-cropper__preview {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 14px; padding: 12px;
+  border: 1px dashed rgba(99,102,241,0.35);
+  border-radius: 12px;
+  background: rgba(99,102,241,0.04);
+}
+.avatar-cropper__preview img {
+  width: 72px; height: 72px; border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.avatar-cropper__preview .small-preview {
+  width: 40px; height: 40px; border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Profile — large avatar hero */
+.profile-hero {
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px; margin-bottom: 24px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.10), rgba(236,72,153,0.08));
+  border: 1px solid rgba(99,102,241,0.15);
+}
+.profile-hero__avatar {
+  width: 130px; height: 130px; border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 10px 30px rgba(99,102,241,0.25);
+  background: #fff;
+  flex-shrink: 0;
+  will-change: transform;
+  animation: floatAv 6s ease-in-out infinite;
+}
+.profile-hero__fallback {
+  width: 130px; height: 130px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  border: 4px solid #fff;
+  box-shadow: 0 10px 30px rgba(99,102,241,0.25);
+  flex-shrink: 0;
+  will-change: transform;
+  animation: floatAv 6s ease-in-out infinite;
+}
+@keyframes floatAv {
+  0%,100% { transform: translate3d(0, 0, 0); }
+  50%     { transform: translate3d(0, -6px, 0); }
+}
+
+/* Users clickable row hover */
+.users-row-clickable { cursor: pointer; transition: background-color .15s ease; }
+.users-row-clickable:hover { background-color: rgba(99,102,241,0.06); }
+
+/* Activity timeline */
+.activity-timeline { position: relative; padding-left: 22px; }
+.activity-timeline::before {
+  content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px;
+  width: 2px; background: linear-gradient(to bottom, rgba(99,102,241,0.5), rgba(236,72,153,0.5));
+  border-radius: 2px;
+}
+.activity-item { position: relative; padding: 10px 0; }
+.activity-item::before {
+  content: ''; position: absolute; left: -18px; top: 16px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #6366f1; border: 2px solid #fff;
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-hero__avatar, .profile-hero__fallback { animation: none !important; }
+}
+
+/* =========================================================
+   Using pill — sáng lên khi có user được cấp quyền còn hiệu lực,
+   tối/mờ khi không có ai. Tách class riêng để không đụng
+   ".live-pill" hiện có.
+   ========================================================= */
+.using-pill {
+  --up-color: #8b5cf6;        /* violet-500 */
+  --up-color-soft: rgba(139,92,246,0.16);
+  --up-color-glow: rgba(139,92,246,0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 9px;
+  border-radius: 999px;
+  background: var(--up-color-soft);
+  border: 1px solid rgba(139,92,246,0.35);
+  color: var(--up-color);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  /* Chuyển sáng<->mờ mượt (không nhấp nháy) */
+  transition: opacity .35s ease, filter .35s ease, background-color .35s ease,
+              border-color .35s ease, color .35s ease, box-shadow .35s ease;
+  will-change: opacity, filter;
+  content-visibility: auto;
+  contain: layout paint style;
+}
+
+.using-pill__icon { font-size: 0.85rem; }
+.using-pill__label { line-height: 1; }
+.using-pill__count {
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px;
+  background: var(--up-color);
+  color: #fff;
+  font-size: 0.65rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 2px;
+}
+.using-pill__dot {
+  position: relative;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--up-color);
+  flex-shrink: 0;
+  transform: translateZ(0);
+}
+.using-pill__dot::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: var(--up-color-glow);
+  transform: scale(1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.using-pill__shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+  transform: translate3d(-120%, 0, 0);
+  will-change: transform;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ---- Trạng thái ACTIVE: sáng, có breathing glow + halo + shimmer ---- */
+.using-pill.is-active {
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 0 0 rgba(139,92,246,0.45);
+  animation: upBreath 2.4s ease-in-out infinite;
+}
+.using-pill.is-active .using-pill__dot::before {
+  animation: upHalo 1.8s ease-out infinite;
+}
+.using-pill.is-active .using-pill__shimmer {
+  opacity: 1;
+  animation: upShimmer 3.6s linear infinite;
+}
+
+/* ---- Trạng thái IDLE: tối, mờ, không animate ---- */
+.using-pill.is-idle {
+  opacity: 0.45;
+  filter: grayscale(0.7);
+  background: rgba(120,120,140,0.10);
+  border-color: rgba(120,120,140,0.28);
+  color: rgba(120,120,140,0.9);
+  box-shadow: none;
+}
+.using-pill.is-idle .using-pill__dot {
+  background: rgba(120,120,140,0.55);
+}
+.using-pill.is-idle .using-pill__dot::before { animation: none; opacity: 0; }
+.using-pill.is-idle .using-pill__shimmer { animation: none; opacity: 0; }
+
+@keyframes upHalo {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  70%  { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes upShimmer {
+  0%   { transform: translate3d(-120%, 0, 0); }
+  55%  { transform: translate3d(120%, 0, 0); }
+  100% { transform: translate3d(120%, 0, 0); }
+}
+@keyframes upBreath {
+  0%,100% { box-shadow: 0 0 0 0 rgba(139,92,246,0.35); }
+  50%     { box-shadow: 0 0 0 6px rgba(139,92,246,0.00); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .using-pill.is-active { animation: none !important; }
+  .using-pill.is-active .using-pill__dot::before,
+  .using-pill.is-active .using-pill__shimmer { animation: none !important; opacity: 0.6; }
+}

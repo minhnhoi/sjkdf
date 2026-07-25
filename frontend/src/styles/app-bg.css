@@ -1,0 +1,90 @@
+/* Đồng bộ background từ màn hình login (space-bg + overlay tím sâu) sang
+   layout đã đăng nhập. Chỉ áp cho .app-cosmic để không ảnh hưởng khu vực khác. */
+
+.app-cosmic {
+  position: relative;
+  background-color: #0a0018;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.app-cosmic-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  /* Fallback cho một số trình duyệt / khi có ancestor transform khiến fixed
+     bị "chuyển" thành absolute — dùng dvh và min-height để phủ khi content dài. */
+  min-height: 100dvh;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+.app-cosmic-bg-overlay {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(10, 0, 30, 0.25), rgba(6, 0, 20, 0.85)),
+    linear-gradient(180deg, rgba(6, 0, 20, 0.35) 0%, rgba(6, 0, 20, 0.75) 100%);
+}
+
+/* Lớp phủ base-color kéo dài theo chiều cao THỰC của trang. Nếu vì bất kỳ lý
+   do gì (ancestor transform / filter) khiến position:fixed bị "gãy", lớp này
+   vẫn phủ toàn bộ background ở mọi độ dài content. */
+.app-cosmic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(10, 0, 30, 0.35), rgba(6, 0, 20, 0.95)),
+    linear-gradient(180deg, #0a0018 0%, #0a0018 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.app-cosmic > .app-cosmic-bg,
+.app-cosmic > .app-cosmic-bg-overlay {
+  /* Cả 2 lớp nền nằm dưới toàn bộ nội dung */
+  z-index: 0;
+}
+
+
+/* Bảo đảm content nổi trên nền */
+.app-cosmic > *:not(.app-cosmic-bg):not(.app-cosmic-bg-overlay) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Làm main content trong suốt nhẹ để lộ nền vũ trụ */
+.app-cosmic .main-content {
+  background: transparent;
+}
+
+/* Light theme: tắt nền vũ trụ tối, dùng nền sáng sạch */
+[data-theme='light'] .app-cosmic {
+  background-color: var(--body-bg, #f6f7fb);
+  color: var(--text-color, #1a1a2e);
+}
+[data-theme='light'] .app-cosmic .app-cosmic-bg,
+[data-theme='light'] .app-cosmic .app-cosmic-bg-overlay {
+  display: none !important;
+}
+[data-theme='light'] .app-cosmic::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--primary-color, #6366f1) 10%, transparent), transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, color-mix(in oklab, var(--secondary-color, #22d3ee) 8%, transparent), transparent 60%),
+    linear-gradient(180deg, #f7f8fc 0%, #eef1f7 100%);
+}
+

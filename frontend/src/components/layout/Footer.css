@@ -1,0 +1,248 @@
+/* ============ FOOTER — polished, glow + version pill ============ */
+.app-footer {
+  position: relative;
+  z-index: 1040;
+  width: 100%;
+  color: rgba(226, 232, 240, 0.85);
+  background:
+    radial-gradient(1200px 220px at 15% -20%, rgba(129,140,248,0.18), transparent 60%),
+    radial-gradient(900px 200px at 90% -30%, rgba(56,189,248,0.14), transparent 60%),
+    linear-gradient(180deg, #0a1226 0%, #060a1a 100%);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  margin-top: 3rem;
+  overflow: hidden;
+}
+.app-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.55), rgba(56, 189, 248, 0.55), transparent);
+}
+.app-footer__aura {
+  position: absolute;
+  right: -120px; bottom: -120px;
+  width: 340px; height: 340px;
+  background: radial-gradient(closest-side, rgba(103,232,249,0.15), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.app-footer__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.75rem clamp(1rem, 3vw, 2rem) 1rem;
+}
+.app-footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .app-footer__grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .app-footer__brandcol { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .app-footer__grid { grid-template-columns: 1fr; }
+}
+.app-footer__logo {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: linear-gradient(135deg, rgba(129,140,248,0.20), rgba(56,189,248,0.18));
+  padding: 6px;
+  border: 1px solid rgba(148,163,184,0.22);
+}
+.app-footer__brand {
+  font-family: var(--font-heading, inherit);
+  font-weight: 800;
+  font-size: 1rem;
+  background: linear-gradient(90deg, #93c5fd, #67e8f9);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  letter-spacing: 0.3px;
+  line-height: 1.1;
+}
+.app-footer__tagline { font-size: 0.78rem; color: rgba(203, 213, 225, 0.72); }
+.app-footer__badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.32rem 0.7rem; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 600; color: #e2e8f0;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.app-footer__badge svg { color: #67e8f9; }
+.app-footer__version {
+  margin-top: 0.75rem;
+  display: flex; flex-direction: column; gap: 0.15rem;
+  font-family: var(--font-heading, inherit);
+}
+.app-footer__version-name { font-size: 0.72rem; color: rgba(203, 213, 225, 0.72); }
+.app-footer__version-vip {
+  font-size: 0.78rem; font-weight: 700;
+  background: linear-gradient(135deg, #67e8f9, #a78bfa);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.app-footer__title {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #cbd5e1; margin-bottom: 0.75rem;
+}
+.app-footer__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.app-footer__list a {
+  color: rgba(226, 232, 240, 0.78); text-decoration: none; font-size: 0.88rem;
+  transition: color 0.15s ease, transform 0.15s ease;
+  display: inline-block;
+}
+.app-footer__list a:hover { color: #ffffff; transform: translateX(2px); }
+.app-footer__socials { display: flex; gap: 0.5rem; }
+.app-footer__social {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 10px; color: #e2e8f0; font-size: 0.95rem;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  text-decoration: none; transition: all 0.2s ease;
+}
+.app-footer__social:hover {
+  color: #0b1024;
+  background: linear-gradient(135deg, #93c5fd, #67e8f9);
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+}
+.app-footer__divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.22), transparent);
+  margin: 1rem 0 0.6rem;
+}
+.app-footer__bottom {
+  display: flex; flex-direction: column; gap: 0.4rem;
+  align-items: flex-start; justify-content: space-between;
+}
+@media (min-width: 640px) {
+  .app-footer__bottom { flex-direction: row; align-items: center; }
+}
+.app-footer__copy {
+  font-size: 0.82rem; color: rgba(203, 213, 225, 0.85);
+  display: inline-flex; align-items: center; gap: 0.55rem;
+}
+.app-footer__copy strong {
+  background: linear-gradient(90deg, #93c5fd, #67e8f9);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-weight: 800;
+}
+/* Copyright logo — hexagon + © chữ vàng gradient */
+.app-footer__copybadge {
+  position: relative;
+  width: 26px; height: 26px;
+  display: inline-grid; place-items: center;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(56,189,248,0.25));
+}
+.app-footer__copybadge-hex {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  color: #67e8f9;
+  stroke-width: 1.4;
+  animation: footerHexSpin 12s linear infinite;
+}
+.app-footer__copybadge-hex path,
+.app-footer__copybadge-hex polygon {
+  stroke: #67e8f9;
+}
+.app-footer__copybadge::before {
+  content: "";
+  position: absolute; inset: 3px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(129,140,248,0.35), rgba(56,189,248,0.25));
+  filter: blur(4px);
+  opacity: 0.55;
+}
+.app-footer__copybadge-c {
+  position: relative;
+  font-weight: 900;
+  font-size: 0.78rem;
+  line-height: 1;
+  background: linear-gradient(135deg, #f0abfc, #67e8f9);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes footerHexSpin { to { transform: rotate(360deg); } }
+
+.app-footer__legal { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; flex-wrap: wrap; }
+.app-footer__legal a { color: rgba(203, 213, 225, 0.75); text-decoration: none; transition: color 0.15s; }
+.app-footer__legal a:hover { color: #ffffff; }
+.app-footer__dot { color: rgba(148, 163, 184, 0.45); }
+
+/* ============ Meta strip (version + status) ============ */
+.app-footer__meta {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(148,163,184,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.app-footer__vpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #e2e8f0;
+  background: linear-gradient(135deg, rgba(129,140,248,0.14), rgba(56,189,248,0.12));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35);
+  user-select: none;
+}
+.app-footer__vpill-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18), 0 0 10px #22c55e;
+  animation: vpillPulse 2s ease-in-out infinite;
+}
+.app-footer__vpill-label {
+  background: linear-gradient(135deg, #67e8f9, #a78bfa);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-weight: 800;
+}
+.app-footer__vpill-build { color: rgba(203, 213, 225, 0.6); font-weight: 500; }
+@keyframes vpillPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15), 0 0 8px #22c55e; }
+  50%      { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.05), 0 0 14px #22c55e; }
+}
+.app-footer__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  color: rgba(203, 213, 225, 0.78);
+  flex-wrap: wrap;
+}
+.app-footer__status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.app-footer__status-item svg { color: #67e8f9; }
+.app-footer__status-item--ok svg {
+  color: #22c55e;
+  filter: drop-shadow(0 0 6px rgba(34,197,94,0.55));
+  animation: statusPing 2.4s ease-in-out infinite;
+}
+.app-footer__status-sep { color: rgba(148,163,184,0.4); }
+@keyframes statusPing {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.55; }
+}
+@media (max-width: 520px) {
+  .app-footer__meta { justify-content: flex-start; }
+  .app-footer__vpill { font-size: 0.66rem; }
+  .app-footer__vpill-build { display: none; }
+  .app-footer__status { font-size: 0.68rem; }
+}

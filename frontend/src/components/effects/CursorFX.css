@@ -1,0 +1,39 @@
+/* Ẩn con trỏ hệ thống khi CursorFX đang bật */
+html.lv-cursor-on,
+html.lv-cursor-on * {
+  cursor: none !important;
+}
+
+.lv-cursor-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483647; /* max int — luôn nằm trên mọi modal/overlay */
+  isolation: isolate;
+}
+
+
+/* Bọc ảnh — hotspot ở đỉnh mũi tên (top-left) */
+.lv-cursor-arrow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 24px;
+  transform: translate3d(-1000px, -1000px, 0);
+  will-change: transform, opacity;
+  transition: opacity 180ms ease;
+  /* Quầng màu nhẹ ở viền để nổi bật trên nền tối/sáng */
+  filter:
+    drop-shadow(0 0 4px rgba(255, 40, 60, 0.55))
+    drop-shadow(0 0 10px rgba(180, 0, 30, 0.35))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+
+.lv-cursor-arrow img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}

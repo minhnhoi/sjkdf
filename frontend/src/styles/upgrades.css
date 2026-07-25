@@ -1,0 +1,560 @@
+/* =========================================================
+   upgrades.css — v2 design polish (loaded last)
+   ========================================================= */
+
+:root {
+  --u-primary: #5b6cff;
+  --u-primary-strong: #4453e5;
+  --u-surface: #ffffff;
+  --u-surface-muted: #f7f8fb;
+  --u-border: rgba(15, 23, 42, 0.08);
+  --u-border-strong: rgba(15, 23, 42, 0.14);
+  --u-shadow: 0 6px 24px -8px rgba(15, 23, 42, 0.18);
+  --u-radius: 14px;
+  --u-text: #111827;
+  --u-text-muted: #64748b;
+  --u-danger: #dc2626;
+  --u-ok: #10b981;
+}
+[data-theme="dark"], .dark {
+  --u-surface: #141826;
+  --u-surface-muted: #0e1220;
+  --u-border: rgba(255,255,255,0.08);
+  --u-border-strong: rgba(255,255,255,0.16);
+  --u-shadow: 0 6px 24px -8px rgba(0,0,0,0.55);
+  --u-text: #e5e7eb;
+  --u-text-muted: #94a3b8;
+}
+
+/* ---------- Account action bar ---------- */
+.acc-actionbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 14px 12px 44px;
+  border-top: 1px dashed var(--u-border);
+  background: linear-gradient(180deg, transparent, rgba(91,108,255,0.03));
+}
+.acc-action {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--u-primary); color: #fff; border: none;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.2px;
+  transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+  box-shadow: 0 4px 12px -6px rgba(91,108,255,0.6);
+  position: relative;
+}
+.acc-action:hover:not(:disabled) { background: var(--u-primary-strong); transform: translateY(-1px); }
+.acc-action:disabled { opacity: .6; cursor: not-allowed; }
+.acc-action--ghost {
+  background: transparent; color: var(--u-text);
+  border: 1px solid var(--u-border-strong); box-shadow: none;
+}
+.acc-action--ghost:hover:not(:disabled) { background: var(--u-surface-muted); }
+.dot-ok, .dot-off { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-ok  { background: var(--u-ok); box-shadow: 0 0 0 2px rgba(16,185,129,0.2); }
+.dot-off { background: #cbd5e1; }
+.acc-action-err {
+  color: var(--u-danger); font-size: 12px; display: inline-flex; align-items: center; gap: 4px;
+}
+
+/* ---------- OTP chip ---------- */
+.otp-chip {
+  position: relative;
+  display: inline-flex; flex-direction: column; gap: 6px;
+  padding: 10px 14px; margin-left: 4px;
+  background:
+    linear-gradient(135deg, rgba(91,108,255,0.22), rgba(139,92,246,0.16) 55%, rgba(236,72,153,0.14));
+  border: 1px solid rgba(139,92,246,0.55);
+  border-radius: 14px;
+  box-shadow:
+    0 6px 20px -8px rgba(91,108,255,0.55),
+    0 0 0 1px rgba(255,255,255,0.04) inset;
+  overflow: hidden;
+}
+.otp-chip::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 80% at 0% 0%, rgba(255,255,255,0.14), transparent 60%);
+}
+.otp-chip--live { animation: otpChipPulse 2.4s ease-in-out infinite; }
+@keyframes otpChipPulse {
+  0%,100% { box-shadow: 0 6px 20px -8px rgba(91,108,255,0.55), 0 0 0 1px rgba(255,255,255,0.04) inset; }
+  50%     { box-shadow: 0 10px 28px -6px rgba(139,92,246,0.75), 0 0 0 1px rgba(255,255,255,0.08) inset; }
+}
+.otp-chip--expired {
+  background: linear-gradient(135deg, rgba(148,163,184,0.16), rgba(148,163,184,0.06));
+  border-color: rgba(148,163,184,0.45);
+  box-shadow: none;
+}
+.otp-chip__row { display: flex; align-items: center; gap: 10px; position: relative; }
+.otp-chip__code {
+  display: flex; gap: 5px; cursor: pointer;
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', ui-monospace, monospace;
+}
+.otp-chip__digit {
+  display: inline-block; min-width: 26px; text-align: center;
+  padding: 5px 8px; border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff, #f4f2ff);
+  color: #4c1d95;
+  font-weight: 800; font-size: 18px; line-height: 1;
+  border: 1px solid rgba(139,92,246,0.45);
+  box-shadow:
+    0 2px 6px rgba(76, 29, 149, 0.18),
+    inset 0 -2px 0 rgba(139,92,246,0.15);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.otp-chip__code:hover .otp-chip__digit { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(76,29,149,0.28); }
+.otp-chip--expired .otp-chip__digit {
+  background: #f1f5f9; color: #64748b;
+  border-color: rgba(148,163,184,0.4);
+  box-shadow: none; text-decoration: line-through;
+}
+.otp-chip__timerwrap { flex-shrink: 0; }
+.otp-chip__ring-bg { fill: none; stroke: rgba(148,163,184,0.25); stroke-width: 3; }
+.otp-chip__ring-fg { fill: none; stroke-width: 3; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset .5s linear, stroke .3s ease; }
+.otp-chip__meta {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; color: var(--u-text-muted); position: relative;
+}
+.otp-chip__from { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.otp-chip__timer {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-variant-numeric: tabular-nums; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(16,185,129,0.14); color: #059669;
+  border: 1px solid rgba(16,185,129,0.3);
+}
+.otp-chip__timer--dead {
+  background: rgba(239,68,68,0.14); color: #dc2626;
+  border-color: rgba(239,68,68,0.35);
+}
+.otp-chip__copy {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none; color: #fff; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; padding: 4px 10px; border-radius: 999px;
+  box-shadow: 0 3px 8px -2px rgba(99,102,241,0.55);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  margin-left: auto;
+}
+.otp-chip__copy:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 12px -2px rgba(99,102,241,0.65); }
+.otp-chip__copy:disabled { background: #94a3b8; box-shadow: none; opacity: .65; cursor: not-allowed; }
+
+/* ---------- IMAP preset pills ---------- */
+.preset-pill {
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--u-surface-muted); color: var(--u-text);
+  border: 1px solid var(--u-border); font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.4px;
+}
+.preset-pill.is-active { background: var(--u-primary); color: #fff; border-color: var(--u-primary); }
+
+.modal textarea.form-control {
+  resize: vertical;
+  min-height: 96px;
+}
+
+/* ---------- Mail drawer ---------- */
+.mail-drawer { width: min(680px, 100vw) !important; }
+.mail-drawer .offcanvas-header { padding: 14px 16px; border-bottom: 1px solid var(--u-border); }
+.mail-drawer__head { display: flex; align-items: center; gap: 10px; width: 100%; }
+.mail-drawer__title { font-weight: 700; font-size: 15px; color: var(--u-text); }
+.mail-drawer__sub { font-size: 12px; color: var(--u-text-muted); }
+.mail-drawer__icon-btn {
+  background: transparent; border: 1px solid var(--u-border-strong);
+  width: 30px; height: 30px; border-radius: 8px; color: var(--u-text);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.mail-drawer__icon-btn:hover { background: var(--u-surface-muted); }
+.mail-drawer__search {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-bottom: 1px solid var(--u-border);
+}
+.mail-drawer__search input {
+  flex: 1; border: none; outline: none; background: transparent;
+  font-size: 13px; color: var(--u-text);
+}
+.mail-drawer__body { padding: 0 !important; }
+.mail-drawer__empty, .mail-drawer__error { padding: 40px 20px; text-align: center; color: var(--u-text-muted); }
+
+.mail-list { list-style: none; margin: 0; padding: 0; }
+.mail-item {
+  display: flex; gap: 12px; padding: 12px 16px;
+  border-bottom: 1px solid var(--u-border); cursor: pointer;
+  transition: background .12s ease;
+  position: relative;
+}
+.mail-item:hover { background: var(--u-surface-muted); }
+.mail-item--unread .mail-item__subject { font-weight: 700; color: var(--u-text); }
+.mail-item__avatar {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  color: #fff; font-weight: 700; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.mail-item__body { min-width: 0; flex: 1; }
+.mail-item__row1 { display: flex; justify-content: space-between; gap: 8px; }
+.mail-item__from { font-weight: 600; font-size: 13.5px; color: var(--u-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail-item__time { font-size: 11.5px; color: var(--u-text-muted); flex-shrink: 0; }
+.mail-item__subject { font-size: 13px; color: var(--u-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail-item__dot {
+  position: absolute; top: 20px; right: 8px;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--u-primary);
+}
+
+/* ---------- Mail viewer overlay ---------- */
+.mail-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  animation: mail-fade 160ms ease-out;
+}
+@keyframes mail-fade { from { opacity: 0; } to { opacity: 1; } }
+.mail-overlay__panel {
+  background: var(--u-surface); color: var(--u-text);
+  border-radius: 16px; overflow: hidden;
+  width: min(920px, 100%); height: min(90vh, 900px);
+  display: flex; flex-direction: column;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.4);
+  animation: mail-pop 180ms cubic-bezier(.16,1,.3,1);
+}
+@keyframes mail-pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.mail-overlay__topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-bottom: 1px solid var(--u-border);
+}
+.mail-overlay__close {
+  background: transparent; border: none; color: var(--u-text);
+  width: 34px; height: 34px; border-radius: 10px;
+}
+.mail-overlay__close:hover { background: var(--u-surface-muted); }
+.mail-overlay__otp {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--u-primary); color: #fff; border: none;
+  font-weight: 700; font-size: 13px;
+  box-shadow: 0 4px 12px -6px rgba(91,108,255,0.6);
+}
+.mail-overlay__otp.is-copied { background: var(--u-ok); }
+.mail-overlay__header {
+  padding: 18px 24px; border-bottom: 1px solid var(--u-border);
+  background: var(--u-surface-muted);
+}
+.mail-overlay__subject {
+  font-size: 22px; font-weight: 700; margin: 0 0 12px;
+  color: var(--u-text); line-height: 1.3;
+}
+.mail-overlay__meta {
+  display: flex; align-items: center; gap: 12px;
+}
+.mail-overlay__avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  color: #fff; font-weight: 700; font-size: 16px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.mail-overlay__from { font-size: 14px; color: var(--u-text); }
+.mail-overlay__to { font-size: 12.5px; color: var(--u-text-muted); }
+.mail-overlay__date { font-size: 12.5px; color: var(--u-text-muted); white-space: nowrap; }
+.mail-overlay__body { flex: 1; overflow: hidden; background: #fff; }
+.mail-overlay__iframe { width: 100%; height: 100%; border: none; background: #fff; }
+.mail-overlay__error { padding: 40px; text-align: center; color: var(--u-danger); }
+
+/* utility */
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* =========================================================
+   v3 upgrades — status switch, live IMAP, OTP ring
+   ========================================================= */
+
+/* ---------- Live IMAP indicator ---------- */
+.imap-ind {
+  width: 9px; height: 9px; border-radius: 50%;
+  display: inline-block; position: relative; margin-left: 2px;
+}
+.imap-ind--off,
+.imap-ind--idle { background: #cbd5e1; box-shadow: 0 0 0 2px rgba(148,163,184,0.18); }
+.imap-ind--fail { background: var(--u-danger); box-shadow: 0 0 0 2px rgba(220,38,38,0.22); }
+.imap-ind--testing {
+  background: var(--warning-color);
+  animation: imapBlink 0.9s ease-in-out infinite;
+}
+.imap-ind--live { background: var(--u-ok); }
+.imap-ind--live::before,
+.imap-ind--live::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--u-ok);
+  animation: imapPulse 1.8s cubic-bezier(0.22,1,0.36,1) infinite;
+}
+.imap-ind--live::after { animation-delay: 0.9s; }
+@keyframes imapPulse {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+@keyframes imapBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* "Đang kết nối" running tag */
+.imap-live-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px;
+  color: var(--u-ok);
+  padding: 4px 10px 4px 8px; border-radius: 999px;
+  background: color-mix(in oklab, var(--u-ok) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--u-ok) 35%, transparent);
+}
+.imap-live-tag__wave {
+  width: 8px; height: 8px; border-radius: 50%; position: relative;
+  background: var(--u-ok);
+}
+.imap-live-tag__wave::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--u-ok);
+  animation: imapPulse 1.6s cubic-bezier(0.22,1,0.36,1) infinite;
+}
+
+.acc-action--mail { background: var(--secondary-color); box-shadow: 0 4px 12px -6px rgba(0,217,255,0.6); }
+.acc-action--mail:hover:not(:disabled) { background: color-mix(in oklab, var(--secondary-color) 82%, #000); }
+
+/* ---------- Admin status switch (segmented) ---------- */
+.acc-status-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 3px; border-radius: 999px;
+  background: var(--u-surface-muted);
+  border: 1px solid var(--u-border);
+  margin-left: auto;
+}
+.acc-status-switch__btn {
+  border: none; background: transparent;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px;
+  padding: 4px 11px; border-radius: 999px;
+  color: var(--u-text-muted); cursor: pointer;
+  transition: color .15s ease, background .15s ease, box-shadow .15s ease, transform .1s ease;
+  text-transform: capitalize;
+}
+.acc-status-switch__btn:hover:not(:disabled) { color: var(--u-text); }
+.acc-status-switch__btn:disabled { cursor: wait; opacity: .7; }
+.acc-status-switch__btn.is-active { color: #fff; transform: translateY(-0.5px); }
+.acc-status-switch__btn--active.is-active   { background: var(--success-color); box-shadow: 0 3px 10px -4px var(--success-color); }
+.acc-status-switch__btn--inactive.is-active { background: var(--text-muted);   box-shadow: 0 3px 10px -4px var(--text-muted); }
+.acc-status-switch__btn--suspended.is-active{ background: var(--danger-color);  box-shadow: 0 3px 10px -4px var(--danger-color); }
+
+/* status color accent on the whole row */
+.acc-row--inactive { opacity: 0.92; }
+.acc-row--suspended::before { background: linear-gradient(180deg, var(--danger-color), #ff9a8b) !important; }
+.acc-row--inactive::before  { background: linear-gradient(180deg, var(--text-muted), var(--border-strong)) !important; }
+
+/* ---------- OTP row + ring ---------- */
+.acc-otprow {
+  padding: 0 14px 12px 44px;
+  animation: otpSlideDown .32s cubic-bezier(.22,1,.36,1);
+}
+@keyframes otpSlideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.otp-chip { width: fit-content; margin-left: 0; }
+.otp-chip--live { border-color: rgba(91,108,255,0.4); }
+.otp-chip__row { display: flex; align-items: center; gap: 10px; }
+.otp-chip__timerwrap { display: inline-flex; align-items: center; }
+.otp-chip__ring { transform: rotate(-90deg); }
+.otp-chip__ring-bg { fill: none; stroke: var(--u-border-strong); stroke-width: 3; }
+.otp-chip__ring-fg {
+  fill: none; stroke-width: 3; stroke-linecap: round;
+  transition: stroke-dashoffset .5s linear, stroke .3s ease;
+}
+.otp-chip__timer--dead { color: var(--u-danger); font-weight: 700; }
+
+/* Expired state */
+.otp-chip--expired {
+  background: color-mix(in oklab, var(--u-danger) 8%, var(--u-surface-muted));
+  border-color: color-mix(in oklab, var(--u-danger) 30%, transparent);
+}
+.otp-chip--expired .otp-chip__code { cursor: not-allowed; }
+.otp-chip--expired .otp-chip__digit {
+  color: var(--u-text-muted); text-decoration: line-through;
+  border-color: var(--u-border); opacity: .7;
+}
+.otp-chip--expired .otp-chip__copy { color: var(--u-text-muted); cursor: not-allowed; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .imap-ind--live::before, .imap-ind--live::after,
+  .imap-live-tag__wave::before, .imap-ind--testing,
+  .acc-otprow { animation: none !important; }
+}
+
+/* ===== IMAP button with clear connection state ===== */
+.acc-imap {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border: 1px solid transparent; border-radius: 999px;
+  font-weight: 600; font-size: .82rem; transition: all .18s ease;
+}
+.acc-imap svg { flex: 0 0 auto; }
+.acc-imap--off {
+  background: #f1f5f9; color: #64748b; border-color: #e2e8f0;
+}
+.acc-imap--off:hover { background: #e2e8f0; }
+.acc-imap--idle,
+.acc-imap--testing {
+  background: #fef3c7; color: #a16207; border-color: #fde68a;
+}
+.acc-imap--ok {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff; border-color: #059669;
+  box-shadow: 0 4px 12px -6px rgba(16,185,129,.65);
+}
+.acc-imap--ok:hover { filter: brightness(1.05); }
+.acc-imap--fail {
+  background: #fee2e2; color: #b91c1c; border-color: #fecaca;
+}
+.acc-imap--fail:hover { background: #fecaca; }
+
+/* ===== Mailbox drawer: admin filter + inline viewer ===== */
+.mail-drawer__adminfilter {
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+.mail-drawer__adminfilter textarea {
+  font-size: .85rem;
+}
+.mail-drawer__icon-btn.is-active {
+  background: #dbeafe; color: #1d4ed8;
+}
+.mail-drawer__notice {
+  margin: 8px 16px 4px;
+  padding: 8px 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  border-radius: 8px;
+  font-size: .8rem;
+}
+.mail-drawer__body--viewer { padding: 0 !important; display: flex; flex-direction: column; }
+.mail-inline { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.mail-inline__meta {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid var(--border-color, #e5e7eb);
+  background: #fafafa;
+}
+.mail-inline__from { font-size: .9rem; }
+.mail-inline__to { font-size: .78rem; color: #64748b; margin-top: 2px; }
+.mail-inline__date { font-size: .75rem; color: #64748b; white-space: nowrap; }
+.mail-inline__iframe {
+  flex: 1 1 auto;
+  width: 100%;
+  border: 0;
+  background: #fff;
+  min-height: 400px;
+}
+
+/* ==== v6: claim / Kho Acc / cooldown ==== */
+.acc-row { position: relative; }
+.acc-row--locked .acc-row__head,
+.acc-row--locked .acc-actionbar,
+.acc-row--locked .acc-row__body { opacity: .35; pointer-events: none; filter: grayscale(.4); }
+.acc-row__lockmask {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  gap: .5rem; font-weight: 600; color: var(--u-danger, #ef4444); background: transparent;
+  pointer-events: none; letter-spacing: .02em;
+}
+.acc-row--mine { box-shadow: 0 0 0 1px var(--u-ok, #22c55e) inset; }
+
+.acc-row__claim {
+  display: inline-flex; align-items: center; gap: .25rem;
+  padding: .2rem .5rem; border-radius: 999px; font-size: .72rem; font-weight: 600;
+  border: 1px solid transparent;
+}
+.acc-row__claim.is-mine { color: #16a34a; background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.35); }
+.acc-row__claim.is-other { color: #ef4444; background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.35); }
+
+.acc-action--done {
+  background: linear-gradient(135deg,#22c55e,#16a34a); color:#fff !important;
+  border-color: transparent;
+}
+.acc-action--done:disabled { opacity:.6; }
+.acc-action--askperm { background: rgba(99,102,241,.12); color:#6366f1; border:1px solid rgba(99,102,241,.35); }
+.acc-action__count { font-weight:700; font-variant-numeric: tabular-nums; }
+.acc-action-ok { display:inline-flex; align-items:center; gap:.25rem; color:#16a34a; font-size:.8rem; }
+
+/* Kho Acc page */
+.vault-page__grid { display:flex; flex-direction:column; gap:.75rem; }
+.vault-page__empty { text-align:center; padding:3rem 1rem; color: var(--text-muted); }
+
+/* Nút OTP/Mail ở trạng thái khóa: giữ nút SÁNG như thường, chỉ có ổ khóa đè lên */
+.acc-action--locked { cursor: not-allowed !important; }
+.acc-action--locked.acc-action:disabled { opacity: 1; }
+.acc-action__lock {
+  position: absolute;
+  top: -7px; right: -7px;
+  width: 20px; height: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #0f172a; color: #fff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px -1px rgba(0,0,0,.4);
+  z-index: 2;
+}
+.acc-action__lock svg { width: 10px; height: 10px; }
+
+/* Nút IMAP chỉ để xem đối với user thường */
+.acc-imap:disabled {
+  cursor: default !important;
+  opacity: .85;
+}
+
+/* ============ Command Palette (Ctrl+K) ============ */
+.cmdk-backdrop { backdrop-filter: blur(6px); background: rgba(10, 15, 25, 0.55); }
+.cmdk-modal {
+  border-radius: 16px !important;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-color, rgba(0,0,0,0.08));
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+[data-theme="dark"] .cmdk-modal { background: #141a2a; border-color: rgba(255,255,255,0.08); }
+.cmdk-wrap { display: flex; flex-direction: column; max-height: 70vh; }
+.cmdk-input-row {
+  display: flex; align-items: center; gap: 10px; padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color, rgba(0,0,0,0.06));
+}
+.cmdk-icon { font-size: 1.1rem; opacity: 0.6; }
+.cmdk-input {
+  border: none !important; box-shadow: none !important; padding: 0 !important;
+  font-size: 1rem !important; background: transparent !important;
+}
+.cmdk-kbd {
+  font-size: 0.72rem; padding: 2px 7px; border-radius: 5px;
+  background: rgba(120,120,140,0.15); color: inherit; opacity: 0.8;
+}
+.cmdk-list { overflow-y: auto; padding: 8px 0; }
+.cmdk-empty { padding: 28px 20px; text-align: center; color: var(--text-muted, #888); font-size: 0.9rem; }
+.cmdk-group { padding: 4px 0; }
+.cmdk-group-title {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+  opacity: 0.55; padding: 6px 18px 4px;
+}
+.cmdk-item {
+  width: 100%; text-align: left; display: flex; align-items: center; gap: 12px;
+  padding: 9px 18px; background: transparent; border: none; color: inherit;
+  transition: background 120ms ease;
+}
+.cmdk-item.active, .cmdk-item:hover {
+  background: linear-gradient(90deg, rgba(99,102,241,0.14), rgba(99,102,241,0.06));
+}
+.cmdk-item-icon { display: inline-flex; width: 22px; opacity: 0.8; }
+.cmdk-item-label { flex: 1; font-size: 0.94rem; }
+.cmdk-item-badge {
+  font-size: 0.68rem; padding: 2px 8px; border-radius: 999px;
+  background: rgba(34,197,94,0.15); color: #16a34a;
+}
+.cmdk-footer {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 10px 18px; border-top: 1px solid var(--border-color, rgba(0,0,0,0.06));
+  font-size: 0.75rem; opacity: 0.7;
+}
+.cmdk-footer kbd { font-size: 0.68rem; padding: 1px 5px; border-radius: 4px; background: rgba(120,120,140,0.18); }

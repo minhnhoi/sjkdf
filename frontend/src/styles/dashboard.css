@@ -1,0 +1,580 @@
+/* =========================================================
+   Service Card — clean modern
+   ========================================================= */
+.service-card-wrap { display: block; }
+
+.service-card {
+  background: var(--surface-color);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 2px rgba(15,15,35,0.04), 0 8px 20px rgba(15,15,35,0.05);
+  transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+.service-card__glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 100% 0%, rgba(var(--svc-rgb),0.10), transparent 60%);
+  opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 0;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--svc-rgb),0.4);
+  box-shadow: 0 12px 30px -8px rgba(var(--svc-rgb),0.25), 0 4px 12px rgba(15,15,35,0.06);
+}
+.service-card:hover .service-card__glow { opacity: 1; }
+
+.service-card__icon {
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  color: #fff; font-size: 1.25rem;
+  background: linear-gradient(135deg,
+    color-mix(in oklab, var(--svc-color) 100%, #fff 10%),
+    var(--svc-color) 60%,
+    color-mix(in oklab, var(--svc-color) 75%, #000));
+  box-shadow: 0 6px 14px rgba(var(--svc-rgb),0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  transition: transform 0.3s ease;
+  position: relative; z-index: 1;
+}
+.service-card:hover .service-card__icon { transform: rotate(-4deg) scale(1.05); }
+
+.service-card__count {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.72rem; font-weight: 700;
+  padding: 5px 10px; border-radius: 999px;
+  color: var(--svc-color);
+  background: rgba(var(--svc-rgb),0.10);
+  border: 1px solid rgba(var(--svc-rgb),0.22);
+  line-height: 1; position: relative; z-index: 1;
+}
+
+.service-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  position: relative; z-index: 1;
+}
+.service-card__desc {
+  font-size: 0.82rem; line-height: 1.5;
+  color: var(--text-secondary);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; min-height: 2.4em; margin: 0;
+  position: relative; z-index: 1;
+}
+.service-card__chips {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  position: relative; z-index: 1;
+}
+.service-card__chip {
+  font-size: 0.7rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+.service-card__chip--more {
+  background: rgba(var(--svc-rgb),0.12);
+  color: var(--svc-color);
+  border-color: rgba(var(--svc-rgb),0.3);
+}
+
+.service-card__cta {
+  background: linear-gradient(135deg, var(--svc-color) 0%, color-mix(in oklab, var(--svc-color) 70%, #000) 100%);
+  color: #fff; font-weight: 600; font-size: 0.85rem;
+  padding: 9px 14px; border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+  box-shadow: 0 4px 12px rgba(var(--svc-rgb),0.35);
+  position: relative; z-index: 1;
+}
+.service-card__cta:hover { color: #fff; filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(var(--svc-rgb),0.45); }
+.service-card__cta svg { transition: transform 0.25s ease; }
+.service-card__cta:hover svg { transform: translate(2px,-2px); }
+
+/* =========================================================
+   Timeline (Recent Activity)
+   ========================================================= */
+.timeline-wrapper::-webkit-scrollbar { width: 4px; }
+.timeline-wrapper::-webkit-scrollbar-thumb {
+  background: var(--border-color); border-radius: 2px;
+}
+
+.card-icon-wrapper { transition: transform 0.3s ease; }
+.hover-elevate:hover .card-icon-wrapper { transform: scale(1.1); }
+
+/* =========================================================
+   Service Modal — premium glass, aurora header
+   ========================================================= */
+.service-modal .modal-dialog { max-width: 820px; }
+
+.service-modal__panel {
+  position: relative;
+  background: var(--surface-color);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 40px 100px -20px rgba(15, 15, 35, 0.4),
+    0 0 0 1px rgba(var(--svc-rgb), 0.15);
+  border: 1px solid var(--border-color);
+  animation: modalPop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-modal__header {
+  position: relative;
+  padding: 26px 28px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,255,255,0.25), transparent 60%),
+    radial-gradient(circle at 0% 100%, rgba(0, 217, 255, 0.35), transparent 55%),
+    linear-gradient(135deg,
+      var(--svc-color) 0%,
+      color-mix(in oklab, var(--svc-color) 55%, #000) 100%);
+  background-size: 200% 200%;
+  color: #fff;
+  overflow: hidden;
+  animation: gradientShift 12s ease infinite;
+}
+.service-modal__header::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,255,255,0.15) 0%, transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.1) 0%, transparent 45%);
+  pointer-events: none;
+  animation: floatY 8s ease-in-out infinite;
+}
+.service-modal__header::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+  background-size: 300% 100%;
+  animation: shimmer 5s linear infinite;
+  pointer-events: none;
+}
+
+.service-modal__preview {
+  display: flex; align-items: center; gap: 16px;
+  position: relative; z-index: 1;
+}
+.service-modal__preview-icon {
+  width: 60px; height: 60px;
+  display: grid; place-items: center;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.4);
+  font-size: 1.7rem;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    0 8px 20px rgba(0,0,0,0.15);
+  animation: floatY 4s ease-in-out infinite;
+}
+.service-modal__preview-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.service-modal__preview-sub {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.9);
+}
+.service-modal__preview-meta {
+  display: flex; gap: 8px; margin-top: 6px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+}
+.service-modal__close {
+  position: absolute; top: 12px; right: 16px;
+  color: #fff; font-size: 1.6rem; font-weight: 300;
+  text-decoration: none; line-height: 1;
+  opacity: 0.85; z-index: 2;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
+.service-modal__close:hover {
+  color: #fff; opacity: 1;
+  background: rgba(255,255,255,0.2);
+  transform: rotate(90deg);
+}
+
+/* Sections */
+.service-modal__section-title {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.service-modal__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--svc-color, var(--primary-color));
+  box-shadow: 0 0 0 4px rgba(var(--svc-rgb), 0.18);
+  animation: pulseGlow 2s infinite;
+}
+.service-modal__badge {
+  margin-left: 8px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Color swatches */
+.service-modal__swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.service-modal__swatch {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer; padding: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.4);
+  position: relative;
+}
+.service-modal__swatch:hover {
+  transform: scale(1.2) translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.service-modal__swatch.is-active {
+  border-color: var(--text-primary);
+  transform: scale(1.2);
+  box-shadow: 0 0 0 3px var(--surface-color), 0 0 0 5px var(--text-primary);
+}
+
+/* Icon grid */
+.service-modal__icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 8px;
+  padding: 12px;
+  background:
+    linear-gradient(135deg, var(--surface-elevated), var(--surface-color));
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+}
+.service-modal__icon-btn {
+  aspect-ratio: 1;
+  display: grid; place-items: center;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-modal__icon-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  color: var(--text-primary);
+  border-color: rgba(var(--svc-rgb), 0.4);
+  box-shadow: 0 6px 14px rgba(var(--svc-rgb), 0.2);
+}
+.service-modal__icon-btn.is-active {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, var(--svc-color), color-mix(in oklab, var(--svc-color) 70%, #000));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(var(--svc-rgb), 0.4);
+}
+
+/* Fields config list */
+.service-modal__fields {
+  display: flex; flex-direction: column; gap: 10px;
+  max-height: 340px; overflow-y: auto;
+  padding: 6px;
+}
+.service-modal__fields::-webkit-scrollbar { width: 6px; }
+.service-modal__fields::-webkit-scrollbar-thumb {
+  background: var(--border-color); border-radius: 3px;
+}
+
+.service-field {
+  border: 1px solid var(--border-color);
+  background:
+    linear-gradient(135deg, var(--surface-color), color-mix(in oklab, var(--surface-color) 95%, var(--svc-color) 5%));
+  border-radius: 14px;
+  padding: 12px 14px;
+  transition: all 0.3s ease;
+  animation: fieldIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+.service-field::before {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--svc-color), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.service-field:hover::before { opacity: 1; }
+.service-field.is-off { opacity: 0.55; background: var(--surface-elevated); }
+.service-field:hover {
+  border-color: rgba(var(--svc-rgb), 0.4);
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(var(--svc-rgb), 0.1);
+}
+
+.service-field__row {
+  display: grid;
+  grid-template-columns: auto auto 1fr 130px auto auto;
+  align-items: center;
+  gap: 10px;
+}
+.service-field__switch { margin: 0; }
+.service-field__switch .form-check-input { cursor: pointer; }
+.service-field__icon {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(var(--svc-rgb), 0.15), rgba(var(--svc-rgb), 0.05));
+  color: var(--svc-color);
+  border: 1px solid rgba(var(--svc-rgb), 0.25);
+}
+.service-field__label { font-weight: 600; }
+.service-field__ph {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  background: transparent;
+  border: 1px dashed var(--border-color);
+}
+.service-field__req {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-muted);
+  font-weight: 800; line-height: 1;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.service-field__req.is-on {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(255, 107, 107, 0.05));
+  color: var(--accent-color);
+  border-color: rgba(255, 107, 107, 0.4);
+  box-shadow: 0 3px 8px rgba(255, 107, 107, 0.2);
+}
+.service-field__del {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-muted);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.service-field__del:hover {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-color), #e04040);
+  border-color: var(--accent-color);
+  transform: rotate(8deg) scale(1.1);
+  box-shadow: 0 4px 10px rgba(255, 107, 107, 0.35);
+}
+
+@media (max-width: 576px) {
+  .service-field__row {
+    grid-template-columns: auto auto 1fr;
+    row-gap: 6px;
+  }
+  .service-field__type { grid-column: 2 / 4; }
+  .service-field__req, .service-field__del { grid-row: 1; }
+}
+
+.service-modal__add-btn {
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1.5px dashed rgba(var(--svc-rgb), 0.4);
+  color: var(--svc-color);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+.service-modal__add-btn:hover {
+  background: rgba(var(--svc-rgb), 0.08);
+  border-style: solid;
+  transform: translateY(-1px);
+}
+
+.service-modal__submit {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg,
+    var(--svc-color) 0%,
+    color-mix(in oklab, var(--svc-color) 60%, #000) 100%);
+  background-size: 200% 200%;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 10px 22px;
+  box-shadow:
+    0 8px 20px rgba(var(--svc-rgb), 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: gradientShift 5s ease infinite;
+}
+.service-modal__submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  color: #fff;
+  box-shadow:
+    0 14px 30px rgba(var(--svc-rgb), 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* =========================================================
+   Keyframes
+   ========================================================= */
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes auroraFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(15px, -10px) scale(1.15); }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50%      { opacity: 1; transform: scale(1.2); }
+}
+@keyframes modalPop {
+  from { transform: translateY(20px) scale(0.96); opacity: 0; }
+  to   { transform: translateY(0)     scale(1);    opacity: 1; }
+}
+@keyframes fieldIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .service-card__ring,
+  .service-card__aurora,
+  .service-card__icon,
+  .service-modal__header,
+  .service-modal__submit {
+    animation: none !important;
+  }
+}
+
+/* Image logo variant */
+.service-card__icon--img {
+  background: #fff !important;
+  padding: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(15,15,35,0.12), inset 0 0 0 1px rgba(0,0,0,0.06);
+}
+.service-card__icon--img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* =========================================================
+   Stat cards — vivid, glowing, animated
+   ========================================================= */
+.stat-card {
+  --sc: var(--primary-color);
+  --sc2: var(--secondary-color);
+  position: relative;
+  height: 100%;
+  padding: 24px 26px;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(150deg,
+      color-mix(in oklab, var(--sc) 16%, var(--surface-color)) 0%,
+      var(--surface-color) 55%);
+  border: 1px solid color-mix(in oklab, var(--sc) 26%, var(--border-color));
+  box-shadow:
+    0 1px 2px rgba(15,15,35,0.04),
+    0 18px 40px -22px color-mix(in oklab, var(--sc) 60%, transparent);
+  transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .3s ease;
+}
+.stat-card--indigo { --sc: #6c63ff; --sc2: #8f8bff; }
+.stat-card--cyan   { --sc: #00b8d9; --sc2: #22d3ee; }
+.stat-card--rose   { --sc: #ff5d7d; --sc2: #ff8a5b; }
+
+.stat-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(115deg, transparent 42%, color-mix(in oklab, var(--sc) 22%, transparent) 50%, transparent 58%);
+  background-size: 280% 100%;
+  transform: translateX(-30%);
+  opacity: 0; transition: opacity .4s ease;
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in oklab, var(--sc) 55%, transparent);
+  box-shadow:
+    0 6px 14px rgba(15,15,35,0.06),
+    0 26px 50px -20px color-mix(in oklab, var(--sc) 65%, transparent);
+}
+.stat-card:hover::after { opacity: 1; animation: shimmer 1.4s linear; }
+
+.stat-card__glow {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120px 120px at 100% 0%, color-mix(in oklab, var(--sc) 30%, transparent), transparent 70%);
+}
+.stat-card__content { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.stat-card__info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat-card__label {
+  font-family: var(--font-heading);
+  font-size: .74rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-secondary);
+}
+.stat-card__value {
+  font-family: var(--font-heading);
+  font-size: 2.5rem; font-weight: 800; line-height: 1.05;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-card__trend {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: .72rem; font-weight: 600; color: var(--sc);
+}
+.stat-card__icon {
+  flex-shrink: 0;
+  width: 60px; height: 60px; border-radius: 18px;
+  display: grid; place-items: center;
+  font-size: 1.55rem; color: #fff;
+  background: linear-gradient(140deg, var(--sc2), var(--sc));
+  box-shadow:
+    0 10px 24px -8px color-mix(in oklab, var(--sc) 75%, transparent),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+  animation: floatY 4.5s ease-in-out infinite;
+}
+.stat-card:hover .stat-card__icon { transform: rotate(-6deg) scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card__icon { animation: none; }
+  .stat-card:hover::after { animation: none; }
+}
+
+/* =========================================================
+   Activity timeline — colored action icons
+   ========================================================= */
+.act-icon {
+  width: 38px; height: 38px; border-radius: 11px;
+  display: grid; place-items: center; flex-shrink: 0;
+  border: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  background: color-mix(in oklab, currentColor 12%, transparent);
+  position: relative;
+}
+.act-row { transition: background .18s ease, transform .18s ease; border-radius: 12px; }
+.act-row:hover { background: var(--surface-elevated); transform: translateX(2px); }

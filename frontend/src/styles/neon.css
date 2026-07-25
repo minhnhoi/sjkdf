@@ -1,0 +1,360 @@
+/* =========================================================
+   neon.css — VIP dashboard redesign, neon FX, responsive
+   Loaded LAST so it wins over other stylesheets.
+   ========================================================= */
+
+:root {
+  --neon-1: #7c5cff;        /* violet */
+  --neon-2: #00e5ff;        /* cyan */
+  --neon-3: #ff3df0;        /* magenta */
+  --neon-4: #4ade80;        /* lime */
+  --neon-5: #f59e0b;        /* amber */
+  --neon-bg-1: #0b0f1e;
+  --neon-bg-2: #131a35;
+  --neon-glow-soft: 0 0 24px rgba(124, 92, 255, 0.35);
+  --neon-glow-cyan: 0 0 20px rgba(0, 229, 255, 0.45);
+  --neon-glow-magenta: 0 0 24px rgba(255, 61, 240, 0.35);
+  --neon-gradient: linear-gradient(135deg, #7c5cff 0%, #00e5ff 50%, #ff3df0 100%);
+  --neon-gradient-soft: linear-gradient(135deg, rgba(124,92,255,.18), rgba(0,229,255,.14), rgba(255,61,240,.18));
+}
+
+/* =========================================================
+   FIX ẢNH BỊ BÓP BẸP - service icon phải luôn giữ tỉ lệ 1:1
+   ========================================================= */
+.service-card__icon,
+.service-card__icon--img {
+  width: 56px !important;
+  height: 56px !important;
+  aspect-ratio: 1 / 1 !important;
+  min-width: 56px;
+  flex: 0 0 56px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.service-card__icon--img {
+  background: #fff !important;
+  padding: 3px;
+}
+.service-card__icon--img img,
+.service-card__icon img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;   /* KHÔNG méo, KHÔNG bóp bẹp */
+  object-position: center;
+  display: block;
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* Header preview trong ServiceDetail & CreateServiceModal cũng khoá tỉ lệ */
+.custom-card img,
+.service-modal__preview-icon img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  aspect-ratio: 1 / 1;
+}
+
+/* =========================================================
+   Dashboard – lớp nền neon
+   ========================================================= */
+.dashboard-neon {
+  position: relative;
+  isolation: isolate;
+}
+.dashboard-neon::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -2;
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(124,92,255,0.20), transparent 60%),
+    radial-gradient(900px 600px at 110% 10%, rgba(0,229,255,0.18), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(255,61,240,0.14), transparent 60%);
+  pointer-events: none;
+}
+[data-theme="dark"] .dashboard-neon::before,
+.dark .dashboard-neon::before {
+  background:
+    radial-gradient(1200px 700px at 10% -10%, rgba(124,92,255,0.35), transparent 60%),
+    radial-gradient(900px 600px at 110% 10%, rgba(0,229,255,0.28), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(255,61,240,0.22), transparent 60%);
+}
+
+/* Welcome banner */
+.neon-welcome {
+  position: relative;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(124,92,255,0.14), rgba(0,229,255,0.10) 55%, rgba(255,61,240,0.14));
+  border: 1px solid rgba(124,92,255,0.28);
+  box-shadow:
+    0 10px 40px -20px rgba(124,92,255,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  overflow: hidden;
+  animation: neonFloat 8s ease-in-out infinite;
+}
+.neon-welcome::before {
+  content: "";
+  position: absolute; inset: -2px;
+  background: var(--neon-gradient);
+  filter: blur(28px);
+  opacity: 0.15;
+  z-index: -1;
+  animation: neonHue 12s linear infinite;
+}
+.neon-welcome h2 {
+  background: var(--neon-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: neonHue 8s ease infinite;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+@keyframes neonHue {
+  0%   { background-position:   0% 50%; filter: hue-rotate(0deg); }
+  50%  { background-position: 100% 50%; filter: hue-rotate(30deg); }
+  100% { background-position:   0% 50%; filter: hue-rotate(0deg); }
+}
+@keyframes neonFloat {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-2px); }
+}
+
+/* Section title with neon underline */
+.neon-section-title {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  padding-bottom: 6px;
+}
+.neon-section-title::after {
+  content: "";
+  position: absolute; left: 0; right: 30%; bottom: 0;
+  height: 2px; border-radius: 2px;
+  background: var(--neon-gradient);
+  background-size: 200% 100%;
+  animation: neonHue 6s linear infinite;
+  box-shadow: 0 0 12px rgba(124,92,255,0.55);
+}
+
+/* =========================================================
+   Stat cards – neon variant
+   ========================================================= */
+.stat-card {
+  position: relative;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)),
+    linear-gradient(135deg, rgba(124,92,255,0.15), rgba(0,229,255,0.10) 60%, transparent);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2,.9,.3,1.4), box-shadow .35s ease, border-color .3s ease;
+}
+.stat-card::before {
+  content: "";
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--neon-gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0; transition: opacity .3s ease;
+  pointer-events: none;
+}
+.stat-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow:
+    0 20px 40px -20px rgba(124,92,255,0.55),
+    0 6px 20px -12px rgba(0,229,255,0.35);
+}
+.stat-card:hover::before { opacity: 1; }
+
+/* =========================================================
+   Service card – neon polish + fix responsive
+   ========================================================= */
+.service-card {
+  border-radius: 20px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+    var(--surface-color) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  transition: transform .35s cubic-bezier(.2,.9,.3,1.4), box-shadow .35s ease, border-color .3s ease !important;
+}
+.service-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg,
+    rgba(var(--svc-rgb),0.12),
+    transparent 45%,
+    rgba(var(--svc-rgb),0.06));
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(var(--svc-rgb),0.55) !important;
+  box-shadow:
+    0 24px 50px -20px rgba(var(--svc-rgb),0.55),
+    0 0 0 1px rgba(var(--svc-rgb),0.35) inset !important;
+}
+.service-card:hover::after { opacity: 1; }
+
+.service-card__cta {
+  background: linear-gradient(135deg,
+    var(--svc-color),
+    color-mix(in oklab, var(--svc-color) 60%, var(--neon-2))) !important;
+  border-radius: 12px !important;
+  letter-spacing: .3px;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+.service-card__cta::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .8s ease;
+}
+.service-card__cta:hover::before { transform: translateX(120%); }
+.service-card__cta:hover {
+  box-shadow:
+    0 12px 26px -8px rgba(var(--svc-rgb),0.6),
+    0 0 22px -2px rgba(var(--svc-rgb),0.4) !important;
+}
+
+/* Grid gap thoáng và ổn định khi resize */
+.service-grid-wrap .row { --bs-gutter-x: 1.25rem; --bs-gutter-y: 1.25rem; }
+
+/* =========================================================
+   Action bar – neon buttons
+   ========================================================= */
+.acc-action {
+  background: linear-gradient(135deg, var(--neon-1), color-mix(in oklab, var(--neon-1) 65%, var(--neon-2))) !important;
+  box-shadow:
+    0 6px 18px -8px rgba(124,92,255,0.75),
+    inset 0 1px 0 rgba(255,255,255,0.2) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease !important;
+}
+.acc-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow:
+    0 10px 26px -10px rgba(124,92,255,0.9),
+    0 0 18px -4px rgba(0,229,255,0.55) !important;
+}
+.acc-action--mail {
+  background: linear-gradient(135deg, var(--neon-2), color-mix(in oklab, var(--neon-2) 65%, var(--neon-1))) !important;
+  box-shadow: 0 6px 18px -8px rgba(0,229,255,0.7) !important;
+}
+.acc-action--done {
+  background: linear-gradient(135deg, var(--neon-4), #16a34a) !important;
+  box-shadow: 0 6px 18px -8px rgba(74,222,128,0.7) !important;
+}
+.acc-action--askperm {
+  background: linear-gradient(135deg, rgba(124,92,255,0.18), rgba(0,229,255,0.14)) !important;
+  color: var(--neon-1) !important;
+  border: 1px solid rgba(124,92,255,0.45) !important;
+  box-shadow: none !important;
+}
+
+/* Buttons neon primary trên trang */
+.btn-gradient-primary {
+  background: var(--neon-gradient) !important;
+  background-size: 200% 200% !important;
+  animation: neonHue 8s ease infinite;
+  box-shadow:
+    0 10px 24px -12px rgba(124,92,255,0.7),
+    0 0 16px -4px rgba(0,229,255,0.45) !important;
+}
+.btn-gradient-primary:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 30px -12px rgba(124,92,255,0.85),
+    0 0 22px -4px rgba(255,61,240,0.5) !important;
+}
+
+/* =========================================================
+   Timeline / Recent Activity panel
+   ========================================================= */
+.recent-activity-panel {
+  border-radius: 20px;
+  padding: 20px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+    var(--surface-color);
+  border: 1px solid rgba(124,92,255,0.18);
+  box-shadow: 0 10px 30px -18px rgba(124,92,255,0.5);
+  position: relative;
+  overflow: hidden;
+}
+.recent-activity-panel::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--neon-gradient);
+  background-size: 200% 100%;
+  animation: neonHue 6s linear infinite;
+}
+
+/* =========================================================
+   RESPONSIVE – layout uyển chuyển khi kéo cửa sổ
+   ========================================================= */
+.main-content { padding: 30px clamp(24px, 3.2vw, 48px); }
+
+@media (max-width: 1200px) {
+  .service-grid-wrap .col-xl-3 { flex: 0 0 33.3333%; max-width: 33.3333%; }
+}
+@media (max-width: 991.98px) {
+  .neon-welcome { padding: 18px 20px; }
+  .service-grid-wrap .col-xl-3,
+  .service-grid-wrap .col-lg-4 { flex: 0 0 50%; max-width: 50%; }
+  .dashboard-side-col { margin-top: 1rem; }
+}
+@media (max-width: 640px) {
+  .main-content { padding: 16px; }
+  .service-grid-wrap .col-xl-3,
+  .service-grid-wrap .col-lg-4,
+  .service-grid-wrap .col-sm-6 { flex: 0 0 100%; max-width: 100%; }
+  .neon-welcome h2 { font-size: 1.25rem; }
+  .acc-actionbar { padding-left: 14px !important; row-gap: 8px; }
+  .acc-status-switch { margin-left: 0 !important; }
+}
+
+/* Sidebar toggle: hide fully offcanvas dưới 992px, luôn có nút mở */
+@media (max-width: 991.98px) {
+  .main-content { margin-left: 0 !important; }
+}
+
+/* =========================================================
+   Realtime pulse indicator (thêm 1 chấm nhỏ ở TopNavbar nếu muốn)
+   ========================================================= */
+.rt-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--neon-4);
+  box-shadow: 0 0 0 rgba(74,222,128,0.6);
+  animation: rtPulse 1.8s ease-out infinite;
+}
+@keyframes rtPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(74,222,128,0.6); }
+  70%  { box-shadow: 0 0 0 10px rgba(74,222,128,0);  }
+  100% { box-shadow: 0 0 0 0 rgba(74,222,128,0);    }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .neon-welcome, .neon-welcome h2, .neon-section-title::after,
+  .btn-gradient-primary, .recent-activity-panel::before, .rt-dot {
+    animation: none !important;
+  }
+}

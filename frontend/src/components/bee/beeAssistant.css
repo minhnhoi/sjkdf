@@ -1,0 +1,784 @@
+/* BeeTalk — cố định giữa màn, dark honeycomb theme, viền vàng phát sáng. */
+.beetalk-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483000;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.85)
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  animation: beetalkFadeIn 0.2s ease-out;
+}
+@keyframes beetalkFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.beetalk-frame {
+  width: min(1080px, 100%);
+  height: min(720px, 100%);
+
+  display: grid;
+  grid-template-columns: 260px 1fr;
+
+  border-radius: 22px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 26, 0.96),
+    rgba(14, 14, 18, 0.98)
+  );
+
+  border: 1px solid rgba(245, 197, 66, 0.45);
+
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.65),
+    0 0 80px rgba(245, 197, 66, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  overflow: hidden;
+  color: #ececec;
+  position: relative;
+
+  animation: beetalkFrameIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes beetalkFrameIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* Golden shimmer border sweep */
+.beetalk-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(245, 197, 66, 0.35) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1px;
+  animation: beetalkBorderSweep 6s linear infinite;
+  opacity: 0.55;
+}
+@keyframes beetalkBorderSweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+.beetalk-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(245, 197, 66, 0.1),
+      transparent 40%
+    ),
+    radial-gradient(circle at 85% 90%, rgba(245, 197, 66, 0.1), transparent 40%);
+}
+
+/* SIDEBAR */
+.beetalk-side {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
+  overflow: hidden;
+}
+.beetalk-side__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 18px 12px;
+}
+.beetalk-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.beetalk-brand__img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(245, 197, 66, 0.35));
+}
+.beetalk-brand__name {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+.beetalk-brand__name span {
+  color: #f5c542;
+}
+.beetalk-brand__tag {
+  font-size: 0.78rem;
+  color: #b8b8b8;
+}
+
+.beetalk-search {
+  margin: 4px 14px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #aaa;
+}
+.beetalk-search input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #ececec;
+  font-size: 0.9rem;
+}
+.beetalk-side__label {
+  padding: 4px 18px 8px;
+  color: #9a9a9a;
+  font-size: 0.82rem;
+  text-transform: none;
+}
+.beetalk-threads {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 4px 10px 8px;
+
+  scroll-behavior: smooth;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 197, 66, 0.6) transparent;
+}
+
+.beetalk-threads::-webkit-scrollbar {
+  width: 10px;
+}
+
+.beetalk-threads::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.beetalk-threads::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 66, 0.45);
+  border-radius: 999px;
+}
+
+.beetalk-threads::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 197, 66, 0.8);
+}
+.beetalk-empty {
+  padding: 20px;
+  color: #888;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.beetalk-thread {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  background: rgba(255, 255, 255, 0.02);
+  position: relative;
+}
+.beetalk-thread:hover {
+  background: rgba(245, 197, 66, 0.06);
+}
+.beetalk-thread.is-active {
+  background: rgba(245, 197, 66, 0.1);
+  border-color: rgba(245, 197, 66, 0.55);
+  box-shadow: 0 0 0 1px rgba(245, 197, 66, 0.25) inset;
+}
+.beetalk-thread__avatar {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.beetalk-thread__body {
+  flex: 1;
+  min-width: 0;
+}
+.beetalk-thread__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.beetalk-thread__title {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.beetalk-thread__time {
+  color: #8f8f8f;
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+.beetalk-thread__last {
+  color: #aaa;
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.beetalk-thread__del {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  opacity: 0;
+  background: transparent;
+  border: 0;
+  color: #ff8a8a;
+  padding: 4px;
+  border-radius: 6px;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+}
+.beetalk-thread:hover .beetalk-thread__del {
+  opacity: 0.9;
+}
+.beetalk-thread__del:hover {
+  background: rgba(255, 90, 90, 0.15);
+}
+
+.beetalk-newchat {
+  margin: 12px 16px 18px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 197, 66, 0.55);
+  background: transparent;
+  color: #f5c542;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+.beetalk-newchat:hover {
+  background: rgba(245, 197, 66, 0.1);
+}
+
+/* MAIN CHAT */
+.beetalk-main {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+.beetalk-header {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.beetalk-header__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.beetalk-header__sub {
+  color: #a0a0a0;
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+.beetalk-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+.beetalk-header__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.beetalk-iconbtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ddd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.beetalk-iconbtn:hover {
+  background: rgba(245, 197, 66, 0.12);
+  border-color: rgba(245, 197, 66, 0.4);
+  color: #f5c542;
+}
+.beetalk-iconbtn--soft {
+  padding: 4px;
+}
+.beetalk-iconbtn--soft img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.beetalk-canvas {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 20px 30px;
+
+  scroll-behavior: smooth;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 197, 66, 0.6) transparent;
+}
+
+/* Chrome / Edge */
+.beetalk-canvas::-webkit-scrollbar {
+  width: 10px;
+}
+
+.beetalk-canvas::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.beetalk-canvas::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 66, 0.45);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.beetalk-canvas::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 197, 66, 0.8);
+}
+.beetalk-hero {
+  text-align: center;
+  padding: 10px 0 30px;
+}
+.beetalk-hero img {
+  width: 220px;
+  max-width: 60%;
+  opacity: 0.9;
+  filter: drop-shadow(0 10px 30px rgba(245, 197, 66, 0.35));
+}
+
+.beetalk-msg {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+.beetalk-msg--user {
+  justify-content: flex-end;
+}
+.beetalk-msg__avatar {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: rgba(245, 197, 66, 0.1);
+  border-radius: 8px;
+  padding: 3px;
+  border: 1px solid rgba(245, 197, 66, 0.3);
+}
+
+.beetalk-bubble {
+  max-width: 72%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  position: relative;
+  word-wrap: break-word;
+  animation: beetalkBubbleIn 0.25s ease-out;
+}
+@keyframes beetalkBubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.beetalk-msg--assistant .beetalk-bubble {
+  background: rgba(28, 28, 36, 0.85);
+  border: 1px solid rgba(245, 197, 66, 0.45);
+  color: #f0e7c9;
+  border-top-left-radius: 4px;
+}
+.beetalk-msg--user .beetalk-bubble {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 197, 66, 0.18),
+    rgba(245, 197, 66, 0.06)
+  );
+  border: 1px solid rgba(245, 197, 66, 0.35);
+  color: #fff;
+  border-top-right-radius: 4px;
+}
+.beetalk-time {
+  font-size: 0.7rem;
+  color: #888;
+  margin-top: 6px;
+  text-align: right;
+}
+
+.beetalk-bubble--typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.beetalk-bubble--typing span {
+  width: 6px;
+  height: 6px;
+  background: #f5c542;
+  border-radius: 50%;
+  animation: beetalkBounce 1s infinite ease-in-out;
+}
+.beetalk-bubble--typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.beetalk-bubble--typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes beetalkBounce {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.beetalk-footer {
+  padding: 12px 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.beetalk-input {
+  flex: 1;
+  height: 46px;
+  padding: 0 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 23px;
+  color: #fff;
+  font-size: 0.92rem;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.beetalk-input:focus {
+  border-color: rgba(245, 197, 66, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15);
+}
+.beetalk-send {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg, #f5c542, #e0a91b);
+  color: #1a1a1a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 18px rgba(245, 197, 66, 0.45);
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+.beetalk-send:hover:not(:disabled) {
+  transform: scale(1.08) rotate(-8deg);
+  box-shadow: 0 8px 24px rgba(245, 197, 66, 0.6);
+}
+.beetalk-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .beetalk-overlay {
+    padding: 0;
+  }
+  .beetalk-frame {
+    border-radius: 0;
+    height: 100vh;
+    width: 100vw;
+    grid-template-columns: 1fr;
+  }
+  .beetalk-side {
+    display: none;
+  }
+}
+
+/* Nút bật/tắt Bee trên TopNavbar */
+.bee-toggle-btn {
+  position: relative;
+}
+.bee-toggle-btn img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(245, 197, 66, 0.5));
+}
+.bee-toggle-btn.is-on {
+  background: rgba(245, 197, 66, 0.18) !important;
+  border-radius: 50% !important;
+}
+
+/* Con ong pixel bay lượn tự do quanh màn hình — click để mở panel BeeTalk */
+.bee-floater {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 130px;
+  height: 130px;
+  z-index: 100070;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+  filter: drop-shadow(0 10px 18px rgba(245, 197, 66, 0.55));
+  transition: filter 0.2s ease;
+}
+.bee-floater::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 55%;
+  height: 10px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(245, 197, 66, 0.45),
+    transparent 70%
+  );
+  filter: blur(4px);
+  animation: beeGlowPulse 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes beeGlowPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.25);
+  }
+}
+.bee-floater:hover {
+  filter: drop-shadow(0 14px 22px rgba(255, 200, 0, 0.85));
+}
+.bee-floater:active {
+  cursor: grabbing;
+}
+.bee-floater img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.bee-hint {
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 26, 0.9);
+  color: #ffd94a;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  border: 1px solid rgba(245, 197, 66, 0.35);
+}
+.bee-floater:hover .bee-hint {
+  opacity: 1;
+}
+
+/* Nút trong header panel */
+.beetalk-iconbtn--close {
+  color: #ff8b8b;
+}
+.beetalk-iconbtn--close:hover {
+  background: rgba(255, 80, 80, 0.15);
+  color: #ff5a5a;
+  border-color: rgba(255, 80, 80, 0.4);
+}
+.beetalk-iconbtn--hide {
+  color: #f5c542;
+}
+.beetalk-iconbtn--hide:hover {
+  background: rgba(245, 197, 66, 0.18);
+  color: #ffd94a;
+}
+
+/* ---- Markdown rendering trong bubble của Bee ---- */
+.beetalk-md {
+  line-height: 1.55;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.beetalk-md p {
+  margin: 0 0 8px;
+}
+.beetalk-md p:last-child {
+  margin-bottom: 0;
+}
+.beetalk-md h1,
+.beetalk-md h2,
+.beetalk-md h3,
+.beetalk-md h4 {
+  margin: 10px 0 6px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.beetalk-md h1 {
+  font-size: 1.15rem;
+}
+.beetalk-md h2 {
+  font-size: 1.08rem;
+}
+.beetalk-md h3 {
+  font-size: 1rem;
+}
+.beetalk-md ul,
+.beetalk-md ol {
+  margin: 4px 0 8px;
+  padding-left: 1.25rem;
+}
+.beetalk-md li {
+  margin: 2px 0;
+}
+.beetalk-md code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+}
+.beetalk-md pre {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 6px 0 10px;
+}
+.beetalk-md pre code {
+  background: transparent;
+  padding: 0;
+}
+.beetalk-md a {
+  color: #d97706;
+  text-decoration: underline;
+  word-break: break-all;
+}
+.beetalk-md blockquote {
+  border-left: 3px solid #fbbf24;
+  padding: 2px 10px;
+  margin: 6px 0;
+  color: #6b7280;
+  background: rgba(251, 191, 36, 0.08);
+  border-radius: 4px;
+}
+.beetalk-md table {
+  border-collapse: collapse;
+  margin: 6px 0;
+  font-size: 0.95em;
+}
+.beetalk-md th,
+.beetalk-md td {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 4px 8px;
+}
+.beetalk-md hr {
+  border: 0;
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+  margin: 10px 0;
+}

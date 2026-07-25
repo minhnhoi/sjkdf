@@ -1,0 +1,188 @@
+/* ============================================================
+   Service settings — clear, detailed, stacked layout.
+   Each section is a distinct panel with an icon, heading,
+   description and grouped fields with helper text.
+============================================================ */
+
+.svc-settings { display: flex; flex-direction: column; }
+
+.svc-section {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--border-radius-lg) !important;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow);
+  position: relative; overflow: hidden;
+}
+.svc-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(700px 200px at -10% -20%, color-mix(in oklab, var(--primary-color) 12%, transparent), transparent 60%),
+    radial-gradient(700px 200px at 110% 120%, color-mix(in oklab, var(--secondary-color) 12%, transparent), transparent 60%);
+  pointer-events: none;
+}
+.svc-section > .card-body { position: relative; z-index: 1; }
+
+.svc-section__head {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--border-color);
+}
+.svc-section__icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 24px; color: white;
+  background: var(--gradient-primary);
+  box-shadow: 0 10px 30px -12px var(--primary-glow);
+}
+.svc-section__icon--indigo { background: linear-gradient(135deg, #6c63ff, #00d9ff); }
+.svc-section__icon--pink   { background: linear-gradient(135deg, #ff6b6b, #ffb800); box-shadow: 0 10px 30px -12px rgba(255,107,107,.45); }
+
+.svc-section__title { min-width: 0; }
+.svc-section__title h5 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.svc-section__title p {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.svc-section__cta { align-self: center; white-space: nowrap; }
+
+/* ---------------- Fields ---------------- */
+.svc-field__label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .82rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 6px !important;
+}
+.svc-field__label svg { color: var(--primary-color); }
+.svc-field__input {
+  background: var(--surface-color) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px !important;
+  padding: .55rem .8rem !important;
+  transition: border-color .15s ease, box-shadow .15s ease !important;
+}
+.svc-field__input:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary-color) 22%, transparent) !important;
+}
+.svc-field__hint {
+  display: inline-flex; align-items: flex-start; gap: 6px;
+  color: var(--text-muted) !important;
+  font-size: .74rem !important;
+  margin-top: 6px !important;
+  line-height: 1.4;
+}
+.svc-field__hint svg {
+  flex-shrink: 0; margin-top: 2px; opacity: .8;
+}
+
+/* ---------------- Custom fields ---------------- */
+.svc-custom__empty {
+  padding: 36px 12px; text-align: center;
+  color: var(--text-muted); border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius-md);
+  background: color-mix(in oklab, var(--primary-color) 3%, transparent);
+}
+.svc-custom__empty svg { font-size: 28px; opacity: .55; margin-bottom: 8px; }
+.svc-custom__empty p { margin: 0; font-size: .9rem; }
+
+.svc-custom__list {
+  display: flex; flex-direction: column; gap: 14px;
+}
+.svc-custom__item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  position: relative;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.svc-custom__item:hover {
+  border-color: color-mix(in oklab, var(--primary-color) 40%, var(--border-color));
+  box-shadow: 0 6px 22px -18px color-mix(in oklab, var(--primary-color) 60%, transparent);
+}
+.svc-custom__idx {
+  align-self: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  color: transparent;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text; background-clip: text;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--primary-color) 25%, transparent);
+  text-align: center;
+  min-width: 44px;
+}
+.svc-custom__remove {
+  align-self: center;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid color-mix(in oklab, var(--danger-color) 35%, transparent);
+  color: var(--danger-color);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all .18s ease;
+}
+.svc-custom__remove:hover {
+  background: color-mix(in oklab, var(--danger-color) 15%, transparent);
+  transform: translateY(-1px);
+}
+
+/* ---------------- Save bar ---------------- */
+.svc-savebar {
+  position: sticky; bottom: 0;
+  margin-top: 20px;
+  padding: 14px 4px;
+  display: flex; justify-content: flex-end;
+  background: linear-gradient(180deg, transparent, var(--bg-color) 45%);
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .svc-section__head {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .svc-section__cta { grid-column: 1 / -1; justify-self: end; margin-top: 8px; }
+  .svc-custom__item {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .svc-custom__remove { grid-column: 2; justify-self: end; }
+}
+
+/* ---------- OTP config toggle row ---------- */
+.svc-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 18px; border-radius: 14px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+}
+.svc-toggle__text { display: flex; flex-direction: column; gap: 3px; }
+.svc-toggle__label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 0.92rem; color: var(--text-primary);
+}
+.svc-toggle__hint { font-size: 0.8rem; color: var(--text-secondary); }
+.svc-toggle .form-check-input { width: 2.6em; height: 1.4em; cursor: pointer; }
+.svc-toggle .form-check-input:checked { background-color: var(--primary-color); border-color: var(--primary-color); }

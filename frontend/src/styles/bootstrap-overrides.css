@@ -1,0 +1,257 @@
+/* =========================================================
+   Bootstrap 5 overrides — force our tokens on both themes.
+   Fixes: dropdown-on-surface, modal transparency, table rows
+   invisible in dark mode, .text-dark blending with dark bg,
+   .bg-light acting as light-on-light in dark mode, etc.
+   ========================================================= */
+
+/* --- Semantic bridging: Bootstrap uses text-dark / bg-light everywhere in
+       the existing markup. In dark mode these become invisible. Rewrite them
+       to follow our tokens so we don't have to touch every component.       */
+
+[data-theme="dark"] .text-dark {
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .text-secondary {
+  color: var(--text-secondary) !important;
+}
+[data-theme="dark"] .bg-white {
+  background-color: var(--surface-color) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .bg-light-subtle {
+  background-color: var(--surface-elevated) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .border,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .border-start,
+[data-theme="dark"] .border-end,
+[data-theme="dark"] .border-light-subtle {
+  border-color: var(--border-color) !important;
+}
+
+/* --- Cards / panels --- */
+[data-theme="dark"] .card,
+[data-theme="dark"] .modal-content {
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+/* --- Modals --- */
+.modal-content {
+  border-radius: var(--border-radius-md);
+}
+[data-theme="dark"] .modal-content {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.btn-close {
+  transition: filter 0.2s ease;
+}
+[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(1.6);
+}
+
+/* --- Dropdowns --- */
+.dropdown-menu {
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  border-radius: var(--border-radius-sm);
+  padding: 0.4rem;
+  /* Lift bootstrap dropdown menus above cards, banners, sticky headers,
+     player bar, and other floating panels. */
+  z-index: 3000;
+}
+.dropdown-menu.show { z-index: 3000; }
+
+/* Any popover / tooltip / react-bootstrap overlay stays above content too. */
+.popover { z-index: 3000 !important; }
+.tooltip { z-index: 3050 !important; }
+
+/* Bootstrap modals sit above dropdowns; their own dropdowns must sit above the modal. */
+.modal { z-index: 3100; }
+.modal-backdrop { z-index: 3090; }
+.modal .dropdown-menu, .modal .dropdown-menu.show { z-index: 3200 !important; }
+.dropdown-item {
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: color-mix(in oklab, var(--primary-color) 12%, transparent);
+  color: var(--text-primary);
+}
+.dropdown-item.active,
+.dropdown-item:active {
+  background: var(--gradient-primary);
+  color: #fff;
+}
+.dropdown-divider {
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .dropdown-menu {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Tables --- */
+.table,
+.custom-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-primary);
+  --bs-table-border-color: var(--border-color);
+  --bs-table-hover-bg: color-mix(in oklab, var(--primary-color) 8%, transparent);
+  --bs-table-hover-color: var(--text-primary);
+  --bs-table-striped-color: var(--text-primary);
+  --bs-table-striped-bg: color-mix(in oklab, var(--surface-elevated) 60%, transparent);
+  color: var(--text-primary);
+}
+.custom-table th {
+  background-color: var(--surface-elevated) !important;
+  color: var(--text-secondary) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+.custom-table td {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .table > :not(caption) > * > * {
+  background-color: transparent;
+  color: var(--text-primary);
+}
+
+/* --- Form controls --- */
+.form-control,
+.form-select,
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+  background-color: var(--surface-color);
+}
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+}
+.input-group-text {
+  background-color: var(--surface-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .input-group-text {
+  background-color: var(--surface-elevated);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .form-check-input {
+  background-color: var(--surface-elevated);
+  border-color: var(--border-strong);
+}
+.form-check-input:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* --- Buttons --- */
+.btn-light {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+.btn-light:hover,
+.btn-light:focus {
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+[data-theme="dark"] .btn-light {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .btn-light:hover {
+  background-color: var(--surface-muted);
+}
+[data-theme="dark"] .btn-outline-secondary {
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+}
+[data-theme="dark"] .btn-outline-secondary:hover {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+}
+
+/* --- Badges — kill the subtle badges that were unreadable in dark mode --- */
+[data-theme="dark"] .badge.bg-light,
+[data-theme="dark"] .badge.bg-secondary-subtle,
+[data-theme="dark"] .badge.bg-success-subtle,
+[data-theme="dark"] .badge.bg-warning-subtle,
+[data-theme="dark"] .badge.bg-danger-subtle,
+[data-theme="dark"] .badge.bg-primary-subtle,
+[data-theme="dark"] .badge.bg-info-subtle {
+  background-color: var(--surface-muted) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+[data-theme="dark"] .badge.bg-success-subtle { color: #4ade80 !important; }
+[data-theme="dark"] .badge.bg-warning-subtle { color: #fbbf24 !important; }
+[data-theme="dark"] .badge.bg-danger-subtle  { color: #f87171 !important; }
+[data-theme="dark"] .badge.bg-primary-subtle { color: #a5b4fc !important; }
+[data-theme="dark"] .badge.bg-info-subtle    { color: #67e8f9 !important; }
+
+/* --- Nav tabs --- */
+.nav-tabs .nav-link {
+  color: var(--text-secondary);
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+}
+.nav-tabs .nav-link:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-color);
+  background: transparent;
+}
+.nav-tabs .nav-link.active {
+  color: var(--primary-color);
+  background: transparent;
+  border-bottom-color: var(--primary-color);
+}
+.nav-tabs {
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* --- Toast --- */
+.toast {
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+[data-theme="dark"] .toast {
+  background-color: var(--surface-elevated);
+}
